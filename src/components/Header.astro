@@ -1,0 +1,93 @@
+---
+import { nav, phone, messengers, img } from "../data/site";
+---
+<header class="header" data-header>
+  <div class="wrap header__bar">
+    <a href="#top" class="header__logo">
+      <img src={img("logo_mob.svg")} width="202" height="40" alt="9 елементів, на початок сторінки" />
+    </a>
+    <nav class="header__nav" aria-label="Розділи сторінки" data-rec="UX-R09">
+      <ul>
+        {nav.map((n) => <li><a class="link" href={`#${n.id}`}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone link num" href={phone.href} data-rec="UX-R02">{phone.label}</a>
+      <a class="btn btn--primary header__cta" href="#contact" data-rec="UX-R02">Записатися на перегляд</a>
+      <a class="header__icon header__tel" href={phone.href} aria-label={`Зателефонувати ${phone.label}`} data-rec="UX-R02,SP-R005">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.4-2.1 1.4a11.5 11.5 0 0 0 7 7l1.4-2.1 4.4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></svg>
+      </a>
+      <button class="header__icon header__burger" type="button" popovertarget="menu" aria-label="Відкрити меню" data-rec="UX-R09">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="menu" popover class="menu on-dark" aria-label="Меню">
+    <div class="wrap menu__inner">
+      <div class="menu__top">
+        <span class="menu__title">Меню</span>
+        <button class="header__icon menu__close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <nav aria-label="Розділи сторінки, меню">
+        <ul class="menu__list">
+          {nav.map((n) => <li><a href={`#${n.id}`} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu__contact">
+        <a class="menu__phone num" href={phone.href}>{phone.label}</a>
+        <ul class="menu__msg">
+          {messengers.slice(0, 3).map((m) => <li><a class="link" href={m.href} rel="noopener" target="_blank">{m.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid transparent; transition: border-color var(--dur-fast) var(--ease-out); }
+  .header.is-scrolled { border-bottom-color: var(--color-border); }
+  .header__bar { display: flex; align-items: center; gap: var(--space-3); height: var(--header-h); }
+  .header__logo { display: block; flex: none; }
+  .header__logo img { width: auto; height: 40px; }
+  @media (max-width: 399px) { .header__logo img { height: 32px; } .header__bar { gap: var(--space-2); } }
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: var(--space-3); }
+  .header__nav a { font-size: var(--text-small); font-weight: 500; white-space: nowrap; }
+  .header__actions { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+  .header__phone { display: none; font-size: var(--text-body); font-weight: 400; white-space: nowrap; }
+  .header__cta { display: none; transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
+  /* the hero carries its own CTA: the header one appears once the hero is scrolled past */
+  :global(.js) .header:not(.is-past-hero) .header__cta { opacity: 0; visibility: hidden; }
+  .header__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+  .header__icon:hover { background: var(--color-surface); }
+  .header__icon:active { transform: translateY(1px); }
+  .header__actions { gap: var(--space-1); }
+
+  @media (min-width: 768px) {
+    .header__actions { gap: var(--space-3); }
+    .header__tel { display: none; }
+    .header__phone, .header__cta { display: inline-flex; }
+  }
+  @media (max-width: 1023px) and (min-width: 768px) { .header__cta { min-height: 48px; } }
+  @media (min-width: 1360px) {
+    .header__bar { gap: var(--space-4); }
+    .header__nav { display: block; }
+    .header__burger { display: none; }
+  }
+
+  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; }
+  .menu__inner { display: grid; gap: var(--space-4); padding-block: var(--space-1) var(--space-5); }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
+  .menu__title { font-size: var(--text-small); color: var(--color-text-muted-inverse); }
+  .menu .header__icon { color: var(--color-text-inverse); border-color: var(--color-border-inverse); }
+  .menu .header__icon:hover { background: var(--color-dark-hover); }
+  .menu__list { display: grid; gap: var(--space-1); }
+  .menu__list a { display: block; padding-block: var(--space-1); font-family: var(--font-display); font-weight: 300; font-size: var(--text-num); line-height: var(--lh-head); text-decoration: none; }
+  .menu__list a:hover { color: var(--color-accent); }
+  .menu__contact { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border-inverse); }
+  .menu__phone { font-size: var(--text-num); font-weight: 300; text-decoration: none; }
+  .menu__msg { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media (prefers-reduced-motion: reduce) { .header__icon:active { transform: none; } }
+</style>

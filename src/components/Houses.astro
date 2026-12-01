@@ -1,0 +1,167 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { models, maxArea, ready, img, FUTURE_NOTE } from "../data/site";
+---
+<Section id="houses" class="section houses" rec="UX-R04,UX-R05,UX-R07,UX-R09" labelledby="houses-title">
+  <div class="wrap">
+    <div class="grid houses__head">
+      <h2 id="houses-title" class="houses__title">Десять будинків від&nbsp;112 до&nbsp;430&nbsp;м²</h2>
+      <div class="houses__price" data-rec="UX-R05,GA-R004">
+        <p class="houses__price-value num">від 3&nbsp;900&nbsp;$ за&nbsp;м²</p>
+        <p class="muted">Котеджі на 1–2 поверхи.</p>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Будинки">
+        <button class="tabs__tab" type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="true">Моделі <span class="tabs__count num">10</span></button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-ready" aria-controls="panel-ready" aria-selected="false" tabindex="-1">Готові котеджі <span class="tabs__count num">2</span></button>
+      </div>
+
+      <div class="tabs__panel models" id="panel-models" role="tabpanel" aria-labelledby="tab-models" tabindex="0">
+        <figure class="models__media">
+          <picture>
+            <source media="(min-width: 1024px)" srcset={`${img("model-480.webp")} 480w, ${img("model-800.webp")} 800w`} sizes="30vw" width="800" height="1000" />
+            <img
+              src={img("model-w-1280.webp")}
+              srcset={`${img("model-w-640.webp")} 640w, ${img("model-w-1280.webp")} 1280w`}
+              sizes="100vw"
+              width="1280" height="853" loading="lazy" decoding="async"
+              alt="Одноповерховий котедж із цегли, дерев'яних ламелей і темних панелей, навіс для авто, позаду сосни"
+              data-rec="SP-R002,SP-R005"
+            />
+          </picture>
+          <figcaption class="caption">Візуалізація котеджу</figcaption>
+        </figure>
+        <div class="models__list">
+        <ol class="scale" data-scale data-rec="UX-R07">
+          {models.map((m, i) => (
+            <li class="scale__row" style={`--w: ${(m.area / maxArea).toFixed(3)}; --i: ${i}`}>
+              <h3 class="scale__area num">{m.label}&nbsp;<span class="scale__unit">м²</span></h3>
+              <span class="scale__bar" aria-hidden="true">
+                <span class="scale__line"></span>
+                <span class="scale__tick"></span>
+                <span class="scale__node"></span>
+              </span>
+              <FutureLink note={FUTURE_NOTE} class="scale__more">Детальніше</FutureLink>
+            </li>
+          ))}
+        </ol>
+        <p class="scale__plots">Ділянки під котеджі <span class="num">від 500 до 5&nbsp;500&nbsp;м²</span></p>
+        <div class="houses__actions">
+          <a class="btn btn--primary" href="#contact">Записатися на перегляд</a>
+          <FutureLink note={FUTURE_NOTE}>Усі моделі</FutureLink>
+        </div>
+        </div>
+      </div>
+
+      <div class="tabs__panel ready on-dark" id="panel-ready" role="tabpanel" aria-labelledby="tab-ready" tabindex="0" data-rec="UX-R05">
+        <figure class="ready__media">
+          <img
+            src={img("ready-1280.webp")}
+            srcset={`${img("ready-640.webp")} 640w, ${img("ready-1280.webp")} 1280w`}
+            sizes="(min-width: 1024px) 640px, 100vw"
+            width="1280" height="853" loading="lazy" decoding="async"
+            alt="Двоповерховий котедж із темної цегли, дерева і скла, перед ним хвойні й молоді дерева"
+            data-rec="SP-R002,SP-R005"
+          />
+          <figcaption class="caption">Готові котеджі у містечку, фото травень 2026</figcaption>
+        </figure>
+        <div class="ready__body">
+          <p class="ready__intro">Два готові котеджі з повною ціною.</p>
+          <ul class="ready__list">
+            {ready.map((r) => (
+              <li class="ready__row">
+                <h3 class="ready__area num">{r.area}&nbsp;м²</h3>
+                <p class="ready__price num">{r.price}&nbsp;$</p>
+                <FutureLink note={FUTURE_NOTE} class="ready__more">Детальніше</FutureLink>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn--primary" href="#contact">Записатися на перегляд</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .houses__head { row-gap: var(--space-3); align-items: end; }
+  .houses__title { grid-column: 1 / -1; }
+  .houses__price { grid-column: 1 / -1; display: grid; gap: var(--space-1); }
+  .houses__price-value { font-size: var(--text-num); font-weight: 400; line-height: var(--lh-head); color: var(--color-accent-strong); }
+  @media (min-width: 1024px) {
+    .houses__title { grid-column: 1 / 8; }
+    .houses__price { grid-column: 9 / -1; }
+  }
+
+  /* tabs: without scripts both panels stay visible and the switch is not shown */
+  .tabs { margin-top: var(--space-5); }
+  .tabs__list { display: flex; gap: var(--space-1); overflow-x: auto; border-bottom: 1px solid var(--color-border); }
+  :global(html:not(.js)) .tabs__list { display: none; }
+  .tabs__tab { display: inline-flex; align-items: baseline; gap: var(--space-1); min-height: 48px; padding: var(--space-1) var(--space-2); border: 1px solid transparent; border-bottom: 0; background: transparent; color: var(--color-text-muted); font: 500 var(--text-body)/1.2 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .tabs__tab:hover { color: var(--color-text); background: var(--color-surface); }
+  .tabs__tab:active { transform: translateY(1px); }
+  .tabs__tab[aria-selected="true"] { color: var(--color-text-inverse); background: var(--color-bg-inverse); }
+  .tabs__count { font-size: var(--text-small); }
+  .tabs__panel[hidden] { display: none; }
+  .tabs__panel.is-entering { animation: tab-in var(--dur-tab) var(--ease-out) both; }
+  @keyframes tab-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  :global(html:not(.js)) .ready { margin-top: var(--space-5); }
+
+  /* models: one client frame beside the scale (sticky on wide screens, above the list on phones) */
+  .models { display: grid; gap: var(--space-4); padding-top: var(--space-3); }
+  .models__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-surface); }
+  @media (min-width: 1024px) {
+    .models { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-3); padding-top: 0; }
+    .models__list { grid-column: 1 / 9; grid-row: 1; }
+    .models__media { grid-column: 9 / -1; grid-row: 1; position: sticky; top: calc(var(--header-h) + var(--space-3)); padding-top: var(--space-3); }
+    .models__media img { aspect-ratio: 4 / 5; }
+  }
+
+  /* area scale: every line is as long as the house is large (430 m² = full width) */
+  .scale { border-top: 1px solid transparent; }
+  .scale__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "area more" "bar bar"; align-items: center; column-gap: var(--space-3); row-gap: var(--space-half); padding-block: var(--space-1); border-bottom: 1px solid var(--color-surface); }
+  .scale__area { grid-area: area; font-size: var(--text-num); font-weight: 400; line-height: 1.1; white-space: nowrap; }
+  .scale__unit { font-size: .6em; }
+  .scale__bar { grid-area: bar; position: relative; display: block; width: calc(100% - var(--node)); height: var(--tick); color: var(--color-accent-strong); }
+  .scale__line { position: absolute; left: 0; right: 0; top: 50%; height: var(--line); background: currentColor; transform-origin: left center; transform: scaleX(var(--w)); transition: transform 400ms var(--ease-out); }
+  .scale__tick { position: absolute; left: 0; top: 0; width: var(--line); height: var(--tick); background: currentColor; transform: rotate(45deg); }
+  .scale__node { position: absolute; top: 50%; left: calc(var(--w) * 100%); width: var(--node); height: var(--node); margin: calc(var(--node) / -2) 0 0 calc(var(--node) / -2); border: 1px solid currentColor; border-radius: 50%; background: var(--color-bg); transition: opacity 300ms var(--ease-out) 300ms; }
+  :global(.js) .scale:not(.is-in) .scale__line { transform: scaleX(0); }
+  :global(.js) .scale:not(.is-in) .scale__node { opacity: 0; transition-delay: 0ms; }
+  .scale__row :global(.scale__more) { grid-area: more; font-size: var(--text-small); }
+  /* right-aligned item: its note opens leftwards so it stays on screen */
+  .scale__row :global(.scale__more .future-link__note) { left: auto; right: 0; }
+  .scale__plots { padding-top: var(--space-3); font-size: var(--text-lead); }
+  .scale__plots .num { font-weight: 400; }
+  .houses__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-top: var(--space-4); }
+
+  @media (min-width: 768px) {
+    .scale__row { grid-template-columns: 12rem minmax(0, 1fr) auto; grid-template-areas: "area bar more"; column-gap: var(--space-4); padding-block: var(--space-1); }
+    .scale__line { transition: transform 600ms var(--ease-out) calc(var(--i) * 40ms); }
+    .scale__node { transition-delay: calc(var(--i) * 40ms + 400ms); }
+  }
+
+  /* ready houses: graphite panel */
+  .ready { display: grid; gap: var(--space-4); padding: var(--space-3) var(--space-3) var(--space-4); }
+  .ready__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-dark-hover); }
+  .ready__body { display: grid; align-content: start; gap: var(--space-3); }
+  .ready__intro { font-size: var(--text-lead); line-height: 1.35; max-width: 32ch; }
+  .ready__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "area price" "more more"; column-gap: var(--space-3); padding-block: var(--space-2); border-top: 1px solid var(--color-border-inverse); }
+  .ready__row:last-child { border-bottom: 1px solid var(--color-border-inverse); }
+  .ready__area { grid-area: area; font-size: var(--text-num); font-weight: 400; }
+  .ready__price { grid-area: price; font-size: var(--text-num); font-weight: 400; color: var(--color-accent); white-space: nowrap; }
+  .ready__row :global(.ready__more) { grid-area: more; font-size: var(--text-small); justify-self: start; }
+  .ready .btn { justify-self: start; }
+  @media (min-width: 1024px) {
+    .ready { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5); padding: var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tabs__panel.is-entering { animation: none; }
+    :global(.js) .scale:not(.is-in) .scale__line { transform: scaleX(var(--w)); }
+    :global(.js) .scale:not(.is-in) .scale__node { opacity: 1; }
+    .tabs__tab:active { transform: none; }
+  }
+</style>

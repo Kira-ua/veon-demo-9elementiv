@@ -1,0 +1,78 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { img, FUTURE_NOTE } from "../data/site";
+
+// W-F010: five stages of the master plan, «1 черга у 2022»; dates of the others are not stated.
+const stages = [
+  { n: "I", note: "на генплані: 2022 рік" },
+  { n: "II", note: "" },
+  { n: "III", note: "" },
+  { n: "IV", note: "" },
+  { n: "V", note: "" },
+];
+---
+<Section id="progress" class="section progress on-dark" rec="UX-R06" labelledby="progress-title">
+  <div class="wrap grid progress__grid">
+    <h2 id="progress-title" class="progress__title">Будівництво: п'ять черг генплану</h2>
+
+    <ol class="stages" aria-label="Черги генплану">
+      {stages.map((s) => (
+        <li class="stages__item">
+          <h3 class="stages__name num">{s.n}&nbsp;черга</h3>
+          {s.note && <p class="stages__note">{s.note}</p>}
+        </li>
+      ))}
+      <li class="stages__rest"><p class="stages__note">Строки II–V черг уточнюйте у відділі продажу.</p></li>
+    </ol>
+
+    <div class="report">
+      <p class="report__date"><span class="report__label">Останній звіт</span> <span class="num">лютий 2025</span></p>
+      <p>У звіті: дороги, комунікації, фасади, перекриття, каскадне озеро з водоспадом. Забудовник пише: «плануємо передати ключі власникам першої черги».</p>
+      <div class="report__links">
+        <FutureLink note={FUTURE_NOTE}>Усі звіти</FutureLink>
+        <FutureLink note={FUTURE_NOTE}>Генплан</FutureLink>
+      </div>
+    </div>
+
+    <figure class="progress__media">
+      <img
+        src={img("progress-1280.webp")}
+        srcset={`${img("progress-640.webp")} 640w, ${img("progress-1280.webp")} 1280w`}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        width="1280" height="853" loading="lazy" decoding="async"
+        alt="Будівельний майданчик: екскаватор біля бетонної стіни, позаду котеджі з фасадами"
+        data-rec="SP-R002,SP-R005"
+      />
+      <figcaption class="caption">Фото, січень 2025</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .progress__grid { row-gap: var(--space-5); align-items: start; }
+  .progress__title, .stages, .report, .progress__media { grid-column: 1 / -1; }
+
+  /* vertical dimension line of time: ring node for every stage */
+  .stages { position: relative; display: grid; gap: var(--space-3); padding-left: var(--space-4); }
+  .stages::before { content: ""; position: absolute; left: 3px; top: var(--space-2); bottom: var(--space-2); width: var(--line); background: var(--color-accent); }
+  .stages__item { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--space-3); }
+  .stages__item::before { content: ""; position: absolute; left: calc(-1 * var(--space-4)); top: var(--space-2); width: var(--node); height: var(--node); border: 1px solid var(--color-accent); border-radius: 50%; background: var(--color-bg-inverse); }
+  .stages__rest { padding-top: var(--space-1); }
+  .stages__name { font-size: var(--text-num); font-weight: 300; min-width: 5ch; }
+  .stages__note { color: var(--color-text-muted-inverse); }
+
+  .report { display: grid; gap: var(--space-3); max-width: 48ch; }
+  .report__date { display: grid; gap: var(--space-half); }
+  .report__label { font-size: var(--text-body); color: var(--color-text-muted-inverse); }
+  .report__date .num { font-size: var(--text-h2); font-weight: 300; line-height: var(--lh-head); color: var(--color-accent); }
+  .report__links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .progress__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-dark-hover); }
+
+  @media (min-width: 1024px) {
+    .progress__title { grid-column: 1 / 9; }
+    .stages { grid-column: 1 / 4; }
+    .report { grid-column: 4 / 8; }
+    .progress__media { grid-column: 8 / -1; }
+  }
+</style>

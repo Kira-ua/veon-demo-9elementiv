@@ -1,0 +1,27 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { FUTURE_NOTE } from "../data/site";
+---
+<Section id="developer" class="section section--short developer" rec="UX-R12" labelledby="developer-title">
+  <div class="wrap grid developer__grid">
+    <h2 id="developer-title" class="developer__title">ODA Development будує більше 12&nbsp;років</h2>
+    <div class="developer__body">
+      <p class="developer__fact">Засновник компанії — Сергій Одарич. Другий об'єкт забудовника — ЖК «У-Квартал» у Софіївській Борщагівці.</p>
+      <FutureLink note={FUTURE_NOTE}>Про забудовника</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .developer { background: var(--color-surface); }
+  .developer :global(.future-link) { color: var(--color-text); }
+  .developer__grid { row-gap: var(--space-3); align-items: end; }
+  .developer__title, .developer__body { grid-column: 1 / -1; }
+  .developer__body { display: grid; gap: var(--space-2); justify-items: start; }
+  .developer__fact { font-size: var(--text-lead); line-height: 1.4; max-width: 36ch; }
+  @media (min-width: 1024px) {
+    .developer__title { grid-column: 1 / 8; }
+    .developer__body { grid-column: 8 / -1; }
+  }
+</style>

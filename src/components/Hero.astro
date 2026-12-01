@@ -1,0 +1,107 @@
+---
+import { phone, img } from "../data/site";
+---
+<section id="hero" class="hero" data-rec="UX-R01,UX-R02,GA-R001,MA-R001" aria-labelledby="hero-title">
+  <div class="wrap grid hero__top">
+    <h1 id="hero-title" class="hero__title">Котеджне містечко у&nbsp;Лісниках</h1>
+    <div class="hero__act">
+      <p class="hero__status">Продаж розпочато — будівництво ведеться</p>
+      <a class="btn btn--primary hero__cta" href="#contact" data-rec="UX-R02">Записатися на перегляд</a>
+      <p class="hero__call"><span class="muted">або зателефонуйте</span> <a class="link num" href={phone.href}>{phone.label}</a></p>
+    </div>
+  </div>
+
+  <p class="wrap route">
+    <span class="route__value num">орієнтовно 20&nbsp;хв</span>
+    <span class="dim route__dim" aria-hidden="true">
+      <span class="dim__line"></span>
+      <span class="dim__tick dim__tick--start"></span>
+      <span class="dim__tick dim__tick--end"></span>
+      <span class="dim__node route__node" style="left: 0"></span>
+      <span class="dim__node route__node" style="left: 100%"></span>
+    </span>
+    <span class="route__from">Печерськ</span>
+    <span class="route__to">Лісники</span>
+  </p>
+
+  <figure class="hero__pano">
+    <ul class="hero__facts" aria-label="Містечко в цифрах">
+      <li><span class="hero__num num">25&nbsp;га</span></li>
+      <li><span class="hero__num num">115</span> котеджів</li>
+      <li>ділянки <span class="hero__num num">500–5&nbsp;500&nbsp;м²</span></li>
+    </ul>
+    <div class="hero__media">
+      <picture>
+        <source media="(max-width: 767px)" srcset={`${img("hero-m-480.webp")} 480w, ${img("hero-m-800.webp")} 800w`} sizes="(max-width: 767px) 70vw" width="800" height="1000" />
+        <img
+          src={img("hero-1280.webp")}
+          srcset={`${img("hero-640.webp")} 640w, ${img("hero-1280.webp")} 1280w, ${img("hero-1920.webp")} 1920w`}
+          sizes="(min-width: 1440px) 1400px, 97vw"
+          width="1920" height="840"
+          fetchpriority="high" decoding="async"
+          alt="Вулиця містечка: двоповерхові котеджі з темної цегли й дерева серед сосен, газони і бруківка"
+          data-rec="SP-R001,SP-R002,SP-R005,GA-R002,SEO-R009,SEO-R018"
+        />
+      </picture>
+      <figcaption class="caption">Візуалізація</figcaption>
+    </div>
+  </figure>
+</section>
+
+<style>
+  .hero { padding-top: var(--space-4); }
+  .hero__top { row-gap: var(--space-3); }
+  .hero__title { grid-column: 1 / -1; font-size: var(--text-h1); line-height: var(--lh-tight); font-weight: 300; letter-spacing: 0; }
+  .hero__act { grid-column: 1 / -1; display: grid; gap: var(--space-2); align-content: end; }
+  .hero__status { font-size: var(--text-body); }
+  .hero__cta { width: 100%; }
+  .hero__call { font-size: var(--text-body); }
+  .hero__call a { font-size: var(--text-lead); font-weight: 400; }
+
+  /* route: value above the line, nodes at the ends, names under them */
+  .route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "value value value" "dim dim dim" "from . to"; row-gap: var(--space-1); margin-top: var(--space-4); }
+  .route__value { grid-area: value; justify-self: center; font-size: var(--text-lead); font-weight: 400; color: var(--color-accent-strong); }
+  .route__dim { grid-area: dim; display: block; }
+  .route__from { grid-area: from; font-size: var(--text-small); }
+  .route__to { grid-area: to; font-size: var(--text-small); }
+  .route .dim__line { animation: draw-line var(--dur-draw) var(--ease-out) 150ms both; }
+  .route .dim__tick, .route__node { animation: fade-in 300ms var(--ease-out) both; }
+  .route .dim__tick--start, .route__node:first-of-type { animation-delay: 100ms; }
+  .route .dim__tick--end, .route__node:last-of-type { animation-delay: calc(var(--dur-draw) + 100ms); }
+
+  /* panorama: three sizes standing on one line along the top edge of the frame */
+  .hero__pano { margin: var(--space-4) var(--gutter) 0; }
+  .hero__facts { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; align-items: end; column-gap: var(--space-2); padding-bottom: var(--space-2); font-size: var(--text-small); line-height: 1.3; }
+  .hero__facts::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--line); background: var(--color-accent-strong); }
+  .hero__facts li { position: relative; }
+  .hero__facts li::before { content: ""; position: absolute; left: 0; bottom: calc(-1 * var(--space-2) - 3px); width: var(--node); height: var(--node); border: 1px solid var(--color-accent-strong); border-radius: 50%; background: var(--color-bg); }
+  .hero__num { display: block; font-size: clamp(1.0625rem, .5rem + 3.4vw, 1.25rem); font-weight: 400; line-height: 1.15; color: var(--color-text); white-space: nowrap; }
+  .hero__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-surface); }
+
+  @keyframes draw-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (min-width: 768px) {
+    .hero { padding-top: var(--space-5); }
+    .hero__cta { width: auto; justify-self: start; }
+    /* panorama 16:7 from the left edge of the container out to the right edge of the window */
+    .hero__pano { margin: var(--space-4) 0 0 max(var(--gutter), calc((100% - var(--container)) / 2)); }
+    .hero__facts { display: flex; flex-wrap: wrap; justify-content: flex-start; column-gap: var(--space-6); row-gap: var(--space-1); padding-right: var(--gutter); }
+    .hero__facts li { display: flex; align-items: baseline; gap: var(--space-1); }
+    .hero__num { display: inline; font-size: var(--text-num); }
+    .hero__media img { aspect-ratio: 16 / 7; }
+    .hero__media .caption { padding-right: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .hero__title { grid-column: 1 / 10; }
+    .hero__act { grid-column: 10 / -1; padding-bottom: var(--space-1); }
+    .route { margin-top: var(--space-5); }
+  }
+  /* wide screens: the panorama keeps the whole first screen inside the window */
+  @media (min-width: 1600px) {
+    .hero__media img { aspect-ratio: auto; height: clamp(360px, calc(100svh - 660px), 620px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route .dim__line, .route .dim__tick, .route__node { animation: none; }
+  }
+</style>

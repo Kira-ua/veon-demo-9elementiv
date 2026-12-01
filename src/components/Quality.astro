@@ -1,0 +1,74 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { img, FUTURE_NOTE } from "../data/site";
+
+// W-F013 materials; products_services[3] equipment and options.
+const materials = [
+  { what: "Цегла", brand: "Petersen Kolumba" },
+  { what: "Вікна", brand: "Aluprof" },
+  { what: "Кераміка", brand: "Laminam" },
+  { what: "Дерево", brand: "Термодерево" },
+];
+const equipment = ["Вапняна штукатурка", "Газовий котел", "Теплі підлоги", "Централізовані вода і каналізація", "12–16 кВт на будинок", "Розводка «розумного дому»", "Тераса", "Навіс на 1–2 авто"];
+const options = ["BBQ", "тепловий насос", "камін", "басейн"];
+---
+<Section id="quality" class="section quality" labelledby="quality-title">
+  <div class="wrap grid quality__grid">
+    <div class="quality__body">
+      <h2 id="quality-title">Цегла Petersen Kolumba, вікна Aluprof</h2>
+      <dl class="materials">
+        {materials.map((m) => (
+          <div class="materials__row">
+            <dt class="muted">{m.what}</dt>
+            <dd class="materials__brand">{m.brand}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="equip">
+        <h3 class="equip__title">Комплектація</h3>
+        <ul class="equip__list">
+          {equipment.map((e) => <li>{e}</li>)}
+        </ul>
+        <p class="equip__opt"><span class="muted">Опції:</span> {options.join(", ")}.</p>
+      </div>
+      <FutureLink note={FUTURE_NOTE}>Матеріали і комплектація</FutureLink>
+    </div>
+    <figure class="quality__media">
+      <img
+        src={img("quality-800.webp")}
+        srcset={`${img("quality-480.webp")} 480w, ${img("quality-800.webp")} 800w`}
+        sizes="(min-width: 1024px) 34vw, 100vw"
+        width="800" height="1000" loading="lazy" decoding="async"
+        alt="Фасад котеджу: темна цегла, вертикальні дерев'яні ламелі, великі вікна і басейн перед терасою"
+        data-rec="SP-R002,SP-R005"
+      />
+      <figcaption class="caption">Візуалізація</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .quality__grid { row-gap: var(--space-5); align-items: start; }
+  .quality__body, .quality__media { grid-column: 1 / -1; }
+  .quality__body { display: grid; gap: var(--space-4); }
+  .materials { border-top: 1px solid var(--color-border); }
+  .materials__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+  .materials__brand { font-family: var(--font-display); font-size: var(--text-lead); font-weight: 400; }
+  .equip { display: grid; gap: var(--space-2); }
+  .equip__title { font-size: var(--text-lead); font-weight: 400; }
+  .equip__list { display: grid; gap: var(--space-1) var(--space-4); }
+  .equip__list li { padding-left: var(--space-3); position: relative; }
+  .equip__list li::before { content: ""; position: absolute; left: 0; top: .8em; width: var(--space-2); height: var(--line); background: var(--color-accent-strong); }
+  .quality__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-surface); }
+  @media (min-width: 768px) {
+    .equip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .quality__grid { align-items: stretch; }
+    .quality__body { grid-column: 1 / 8; }
+    /* the frame takes the height of the list beside it: no empty tail */
+    .quality__media { grid-column: 8 / -1; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .quality__media img { height: 100%; aspect-ratio: auto; min-height: 480px; }
+  }
+</style>

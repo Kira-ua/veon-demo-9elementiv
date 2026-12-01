@@ -1,0 +1,21 @@
+---
+import { phone } from "../data/site";
+---
+<div class="mbar" data-mbar data-rec="UX-R02">
+  <a class="mbar__btn mbar__call" href={phone.href}>Подзвонити</a>
+  <a class="mbar__btn mbar__write" href="#contact">Написати</a>
+</div>
+
+<style>
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1) var(--gutter) calc(var(--space-1) + env(safe-area-inset-bottom, 0px)); background: var(--color-bg-inverse); border-top: 1px solid var(--color-border-inverse); transition: transform var(--dur) var(--ease-out); }
+  :global(.js) .mbar:not(.is-shown) { transform: translateY(110%); }
+  .mbar__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: 500 var(--text-body)/1.2 var(--font-body); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-out); }
+  .mbar__btn:active { transform: translateY(1px); }
+  .mbar__call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .mbar__call:hover { background: var(--color-accent-hover); }
+  .mbar__write { border: 1px solid var(--color-border-inverse); color: var(--color-text-inverse); }
+  .mbar__write:hover { background: var(--color-dark-hover); }
+  .mbar :focus-visible { outline-color: var(--color-accent); }
+  @media (min-width: 768px) { .mbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mbar, .mbar__btn { transition: none; } .mbar__btn:active { transform: none; } }
+</style>

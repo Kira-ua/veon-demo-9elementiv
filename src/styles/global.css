@@ -1,0 +1,84 @@
+/* Base: reset, accessibility, fonts, layout helpers and shared pieces (buttons, dimension line, FutureLink). Values only through tokens.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--lh-body); text-rendering: optimizeLegibility; }
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 300; line-height: var(--lh-head); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-num); font-weight: 400; }
+p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-text-muted) var(--color-bg); }
+.num { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+
+/* focus: graphite ring on limestone, gold ring on graphite; appears instantly */
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-accent); }
+
+.skip-link { position: absolute; left: var(--space-2); top: -100px; z-index: 100; padding: var(--space-2) var(--space-2); background: var(--color-text); color: var(--color-bg); }
+.skip-link:focus { top: var(--space-2); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* layout */
+.wrap { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-3); }
+.on-dark { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+.section { padding-block: var(--section); }
+.section--short { padding-block: var(--section-short); }
+.lead { font-size: var(--text-lead); line-height: 1.4; max-width: 40ch; }
+.muted { color: var(--color-text-muted); }
+.on-dark .muted { color: var(--color-text-muted-inverse); }
+.caption { font-size: var(--text-small); color: var(--color-text-muted); padding-top: var(--space-1); }
+.on-dark .caption { color: var(--color-text-muted-inverse); }
+
+/* Anchor targets stay visible under the sticky header. */
+[id] { scroll-margin-top: var(--header-h); }
+
+/* buttons: radius 0; primary gold with graphite ink; secondary outline */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius); font: 500 var(--text-body)/1.2 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); }
+.btn--ghost { border-color: var(--color-border); color: var(--color-text); background: transparent; }
+.btn--ghost:hover { background: var(--color-surface); }
+.on-dark .btn--ghost { border-color: var(--color-border-inverse); color: var(--color-text-inverse); }
+.on-dark .btn--ghost:hover { background: var(--color-dark-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 767px) { .btn { min-height: 48px; } }
+
+/* text link with a gold underline that draws on hover (microinteraction) */
+.link { position: relative; text-decoration: none; display: inline-block; padding-block: var(--space-half); }
+.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-accent-strong); transform-origin: left; transform: scaleX(0); transition: transform var(--dur-fast) var(--ease-out); }
+.on-dark .link::after { background: var(--color-accent); }
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+.link:active { transform: translateY(1px); }
+
+/* Dimension line: 1px, 45° ticks at both ends, ring nodes. Decorative: aria-hidden, the number sits in text next to it. */
+.dim { position: relative; height: var(--tick); color: var(--color-accent-strong); }
+.on-dark .dim { color: var(--color-accent); }
+.dim__line { position: absolute; left: 0; right: 0; top: 50%; height: var(--line); background: currentColor; transform-origin: left center; }
+.dim__tick { position: absolute; top: 0; width: var(--line); height: var(--tick); background: currentColor; transform: rotate(45deg); }
+.dim__tick--start { left: 0; }
+.dim__tick--end { right: 0; }
+.dim__node { position: absolute; top: 50%; width: var(--node); height: var(--node); margin-top: calc(var(--node) / -2); margin-left: calc(var(--node) / -2); border: 1px solid currentColor; border-radius: 50%; background: var(--color-bg); }
+.on-dark .dim__node { background: var(--color-bg-inverse); color: var(--color-accent); }
+
+/* FutureLink: inactive item for a page that is not built yet. */
+.future-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; cursor: default; color: var(--color-text-muted); text-decoration: underline dotted 1px; text-underline-offset: 4px; }
+.on-dark .future-link { color: var(--color-text-muted-inverse); }
+.future-link__note[aria-hidden="true"] { position: absolute; left: 0; top: calc(100% - var(--space-half)); white-space: nowrap; padding: var(--space-half) var(--space-1); font-size: var(--text-small); line-height: 1.3; background: var(--color-text); color: var(--color-bg); opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); z-index: 20; text-decoration: none; }
+.on-dark .future-link__note[aria-hidden="true"] { background: var(--color-text-inverse); color: var(--color-text); }
+.future-link:hover .future-link__note { opacity: 1; transform: translateY(0); transition-delay: 800ms; }
+.future-link:focus-visible .future-link__note { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .btn:active, .link:active { transform: none; }
+}

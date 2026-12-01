@@ -1,0 +1,40 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import displayFont from "../fonts/geologica-cyrillic.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; mainRec?: string; }
+const { lang, title, description, canonical, mainRec } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#DCD8CF" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}images/logo-200.png`} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin data-rec="SP-R004,SEO-R004,SEO-R010" />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main" data-rec={mainRec}><slot /></main>
+    <slot name="footer" />
+  </body>
+</html>
+<style is:global>
+  /* repeated here so the page shell itself declares it (Floor 34) */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

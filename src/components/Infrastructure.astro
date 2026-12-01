@@ -1,0 +1,79 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Section from "./Section.astro";
+import { img, FUTURE_NOTE } from "../data/site";
+
+// W-F009, W-F010, W-F011. Status: what the developer declares; the built status is not stated on the client's site (UX-I07).
+const groups: { title: string; status: string; items: string[]; open?: boolean }[] = [
+  { title: "Вода", status: "за генпланом", open: true, items: ["Озеро з рибою", "Водоспад і фонтан", "Три басейни: дорослий, дитячий, з підігрівом"] },
+  { title: "Відпочинок", status: "за генпланом", items: ["SPA-комплекс", "Лазня з дикого зрубу", "Ресторан і кафе", "Готельний комплекс", "Ландшафтний парк і фруктовий сад", "BBQ-зони"] },
+  { title: "Діти і спорт", status: "за генпланом", items: ["Дитячий садочок і початкова школа на 200 дітей", "П'ять мультиспортивних зон", "Дитячі майданчики", "Фітнес-центр", "Футбольне поле, баскетбол і волейбол"] },
+  { title: "Безпека і сервіс", status: "за проєктом", items: ["Закрита територія", "Охорона і відеоспостереження 24/7", "Пультова охорона з реагуванням до двох хвилин", "Керуюча компанія: обслуговування, озеленення, прибирання"] },
+];
+---
+<Section id="infrastructure" class="section infra" rec="UX-R06" labelledby="infra-title">
+  <div class="wrap grid infra__grid">
+    <figure class="infra__media">
+      <picture>
+      <source media="(min-width: 1024px)" srcset={`${img("infra-v-480.webp")} 480w, ${img("infra-v-800.webp")} 800w`} sizes="45vw" width="800" height="1000" />
+      <img
+        src={img("infra-1280.webp")}
+        srcset={`${img("infra-640.webp")} 640w, ${img("infra-1280.webp")} 1280w`}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        width="1280" height="853" loading="lazy" decoding="async"
+        alt="Озеро з водоспадом серед дерев, за ним котеджі містечка"
+        data-rec="SP-R002,SP-R005"
+      />
+      </picture>
+      <figcaption class="caption">Візуалізація: озеро з водоспадом</figcaption>
+    </figure>
+    <div class="infra__body">
+      <h2 id="infra-title">Понад 20 об'єктів у&nbsp;межах містечка</h2>
+      <p class="infra__lead muted">Біля кожного об'єкта — його статус. Що вже збудовано, уточнюйте у відділі продажу.</p>
+      <div class="infra__groups">
+        {groups.map((g) => (
+          <details class="group" open={g.open}>
+            <summary class="group__head">
+              <h3 class="group__title">{g.title}</h3>
+              <span class="group__count num">{g.items.length}</span>
+            </summary>
+            <ul class="group__list">
+              {g.items.map((it) => (
+                <li class="group__row"><span>{it}</span><span class="group__status">{g.status}</span></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+      <FutureLink note={FUTURE_NOTE}>Уся інфраструктура</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .infra__grid { row-gap: var(--space-4); align-items: start; }
+  .infra__media, .infra__body { grid-column: 1 / -1; }
+  .infra__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-surface); }
+  .infra__body { display: grid; gap: var(--space-3); }
+  .infra__lead { max-width: 46ch; }
+  .infra__groups { border-top: 1px solid var(--color-border); }
+  .group { border-bottom: 1px solid var(--color-border); }
+  .group__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); min-height: 56px; padding-block: var(--space-2); cursor: pointer; list-style: none; }
+  .group__head::-webkit-details-marker { display: none; }
+  .group__head::after { content: ""; flex: none; align-self: center; width: 12px; height: 12px; border-right: 1px solid var(--color-text); border-bottom: 1px solid var(--color-text); transform: rotate(45deg); transition: transform var(--dur-fast) var(--ease-out); }
+  .group[open] > .group__head::after { transform: rotate(225deg); }
+  .group__head:hover .group__title { color: var(--color-accent-strong); }
+  .group__title { font-size: var(--text-lead); font-weight: 400; flex: 1; transition: color var(--dur-fast) var(--ease-out); }
+  .group__count { font-size: var(--text-small); color: var(--color-text-muted); }
+  .group__list { padding-bottom: var(--space-2); }
+  .group__row { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-1); border-top: 1px solid var(--color-surface); }
+  .group__status { flex: none; color: var(--color-text-muted); }
+  @media (min-width: 1024px) {
+    .infra__media { grid-column: 1 / 7; position: sticky; top: calc(var(--header-h) + var(--space-3)); }
+    .infra__media img { aspect-ratio: 4 / 5; }
+    .infra__body { grid-column: 8 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group__head::after { transition: none; }
+  }
+</style>

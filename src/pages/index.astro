@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Houses from "../components/Houses.astro";
+import Place from "../components/Place.astro";
+import Infrastructure from "../components/Infrastructure.astro";
+import Progress from "../components/Progress.astro";
+import Quality from "../components/Quality.astro";
+import Developer from "../components/Developer.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { phone, email, socials, mapUrl } from "../data/site";
+
+const title = "9 елементів — котеджне містечко у Лісниках, Київська область";
+const description = "25 га і 115 котеджів біля Новообухівської траси, орієнтовно 20 хв до Печерська. 10 моделей 112–430 м², готові котеджі. Запис на перегляд: +38 099 15 99 999.";
+
+// Organization + Place; no prices in the markup until the client confirms them (concept, SEO).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#org",
+      name: "9 елементів",
+      telephone: phone.label.replace(/\s/g, ""),
+      email: email.label,
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "Place",
+      name: "Котеджне містечко «9 елементів»",
+      address: { "@type": "PostalAddress", addressLocality: "Лісники", addressRegion: "Київська область", addressCountry: "UA" },
+      hasMap: mapUrl,
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="UX-R04,UX-R10,SP-R005">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Houses />
+  <Place />
+  <Infrastructure />
+  <Progress />
+  <Quality />
+  <Developer />
+  <Contact />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+
+<script src="../scripts/main.ts"></script>

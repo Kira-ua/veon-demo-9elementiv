@@ -1,0 +1,47 @@
+---
+import Section from "./Section.astro";
+import { mapUrl } from "../data/site";
+---
+<Section id="place" class="section section--short place on-dark" labelledby="place-title">
+  <div class="wrap grid place__grid">
+    <h2 id="place-title" class="place__title">Лісники: 20 хвилин до&nbsp;Печерська</h2>
+    <div class="place__body">
+      <p class="place__route">
+        <span class="place__value num">орієнтовно 20&nbsp;хв, залежно від трафіку</span>
+        <span class="dim place__dim" aria-hidden="true">
+          <span class="dim__line"></span>
+          <span class="dim__tick dim__tick--start"></span>
+          <span class="dim__tick dim__tick--end"></span>
+          <span class="dim__node" style="left: 0"></span>
+          <span class="dim__node" style="left: 50%"></span>
+          <span class="dim__node" style="left: 100%"></span>
+        </span>
+        <span class="place__stops">
+          <span>Київ, Печерськ</span>
+          <span class="place__mid">Новообухівська траса</span>
+          <span>с.&nbsp;Лісники</span>
+        </span>
+      </p>
+      <p class="place__near">Поруч: урочища Безодня і Кірикове (заказники місцевого значення), Феофанія, Голосіївський національний парк, аутлет «Мануфактура».</p>
+      <a class="btn btn--ghost place__map" href={mapUrl} target="_blank" rel="noopener">Відкрити на карті</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .place__grid { row-gap: var(--space-4); align-items: start; }
+  .place__title { grid-column: 1 / -1; }
+  .place__body { grid-column: 1 / -1; display: grid; gap: var(--space-3); }
+  .place__route { display: grid; gap: var(--space-1); }
+  .place__value { font-size: var(--text-lead); font-weight: 400; color: var(--color-accent); }
+  .place__dim { display: block; margin-block: var(--space-1); }
+  .place__stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); font-size: var(--text-small); color: var(--color-text-muted-inverse); }
+  .place__mid { text-align: center; }
+  .place__stops > :last-child { text-align: right; }
+  .place__near { max-width: 60ch; }
+  .place__map { justify-self: start; }
+  @media (min-width: 1024px) {
+    .place__title { grid-column: 1 / 6; }
+    .place__body { grid-column: 7 / -1; }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { nav, phone, email, socials, img, FUTURE_NOTE } from "../data/site";
+const future = ["Усі моделі", "Уся інфраструктура", "Усі звіти", "Генплан", "Матеріали і комплектація", "Про забудовника", "Блог"];
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="grid footer__grid">
+      <div class="footer__col footer__channels">
+        <a href="#top" class="footer__logo"><img src={img("logo-200.webp")} width="200" height="226" alt="9 елементів, на початок сторінки" loading="lazy" decoding="async" /></a>
+        <a class="footer__phone num" href={phone.href}>{phone.label}</a>
+        <a class="link" href={email.href}>{email.label}</a>
+      </div>
+      <nav class="footer__col footer__nav" aria-label="Розділи сторінки, футер">
+        <ul class="footer__list">
+          {nav.map((n) => <li><a class="link" href={`#${n.id}`}>{n.label}</a></li>)}
+        </ul>
+        <ul class="footer__list footer__future">
+          {future.map((f) => <li><FutureLink note={FUTURE_NOTE}>{f}</FutureLink></li>)}
+        </ul>
+      </nav>
+      <div class="footer__col" data-rec="UX-R11,S-R009">
+        <p class="muted">Соцмережі</p>
+        <ul class="footer__list">
+          {socials.map((s) => <li><a class="link" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="muted">© 2026 9 елементів</p>
+      <FutureLink note={FUTURE_NOTE}>Політика конфіденційності</FutureLink>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-5) var(--space-3); border-top: 1px solid var(--color-border-inverse); }
+  .footer__grid { row-gap: var(--space-4); }
+  .footer__col { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--space-2); }
+  .footer__logo { justify-self: start; }
+  .footer__logo img { width: auto; height: 72px; }
+  .footer__phone { font-size: var(--text-num); font-weight: 300; text-decoration: none; white-space: nowrap; }
+  .footer__phone:hover { color: var(--color-accent); }
+  .footer__list { display: grid; gap: var(--space-half); }
+  .footer__list a { white-space: nowrap; }
+  .footer__future { padding-top: var(--space-2); }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--color-border-inverse); font-size: var(--text-small); }
+  @media (min-width: 768px) {
+    .footer__col:first-child { grid-column: 1 / 7; }
+    .footer__col:nth-child(2) { grid-column: 7 / -1; }
+    .footer__col:nth-child(3) { grid-column: 1 / -1; }
+  }
+  /* wide: channels, then anchors and future pages side by side in one nav column, then socials */
+  @media (min-width: 1024px) {
+    .footer__col:first-child { grid-column: 1 / 5; }
+    .footer__col.footer__nav { grid-column: 5 / 10; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); }
+    .footer__future { padding-top: 0; }
+    .footer__future :global(.future-link) { min-height: 32px; }
+    .footer__col:nth-child(3) { grid-column: 10 / -1; }
+  }
+  @media (max-width: 767px) {
+    .footer { padding-bottom: calc(var(--space-6) + var(--space-1)); }
+  }
+</style>

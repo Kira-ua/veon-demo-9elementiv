@@ -1,0 +1,70 @@
+/* Hallmark · shape: long scroll, dimension-line document · genre: modern-minimal · theme: custom · job: visit + buy · idea: "Містечко, виміряне точно: золота лінія логотипа вимірює дорогу, площі й час будівництва" · vibe: "точний архітектурний кресленик із золотою лінією" · paper: #DCD8CF · accent: #B4A06A/#6B5A2A · display: Geologica · body: Onest · faces: Geologica / Onest · hero: H1 зліва, розмірна лінія Печерськ–Лісники, панорама з розмірами по кромці, CTA праворуч · nav: light bar on limestone, logo to top, six anchors, phone as text, gold button; under 1180 a burger popover, under 768 a tel icon and a bottom call bar · footer: graphite, three columns (channels with the big phone, anchors and future pages, socials), copyright row, no wordmark · imagery: client renders and photos, captioned · signature: gold dimension line with 45° ticks and ring nodes carrying every number · axes: light/geometric-sans/warm (near Terrazzo — checked, differs) · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, the price formula is the client's own and still to be confirmed; shown once, big, never repeated */
+/* Hallmark · waive 44c · hero at 1440x900 ends at about 1250px, below the fold · concept.md §8 "Перший екран": the 16:7 panorama runs under the fold on purpose as an invitation to scroll; H1, status, CTA, phone and the route line all sit above y 560 */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole site. */
+:root {
+  /* colour roles */
+  --color-bg: #DCD8CF;              /* вапняк */
+  --color-surface: #CDC8BD;         /* камінь: панелі, виділені рядки */
+  --color-bg-inverse: #1E1D1B;      /* графіт Kolumba */
+  --color-text: #1E1D1B;
+  --color-text-muted: #5E5A52;
+  --color-text-inverse: #DCD8CF;
+  --color-text-muted-inverse: #A39E94;
+  --color-accent: #B4A06A;          /* золото: лінія на графіті, фон кнопки */
+  --color-accent-strong: #6B5A2A;   /* лінія і акцент-текст на вапняку */
+  --color-accent-ink: #1E1D1B;      /* текст на золоті */
+  --color-accent-hover: color-mix(in srgb, #B4A06A 92%, #1E1D1B);
+  --color-dark-hover: color-mix(in srgb, #1E1D1B 88%, #DCD8CF);
+  --color-border: #1E1D1B;
+  --color-border-inverse: #A39E94;
+  --color-danger: #9E2B1F;
+
+  /* type */
+  --font-display: "Geologica", "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --text-h1: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);      /* 44 → 104 */
+  --text-h2: clamp(2.125rem, 1.4rem + 3.1vw, 4rem);       /* 34 → 64 */
+  --text-num: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);    /* 26 → 40 */
+  --text-lead: clamp(1.25rem, 1.1rem + .4vw, 1.5rem);     /* 20 → 24 */
+  --text-body: clamp(1.0625rem, 1rem + .15vw, 1.125rem);  /* 17 → 18 */
+  --text-small: clamp(.875rem, .84rem + .15vw, .9375rem); /* 14 → 15 */
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-body: 1.55;
+
+  /* space: 8-px rhythm */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 128px;
+  --space: var(--space-3);
+  --gutter: 20px;
+  --section: 72px;
+  --section-short: 48px;
+  --container: 1360px;
+  --header-h: 60px;
+
+  /* line (signature) */
+  --line: 1px;
+  --tick: 10px;
+  --node: 7px;
+
+  /* shape and motion */
+  --radius: 0;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-tab: 250ms;
+  --dur-draw: 600ms;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 24px; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 40px; --section: 128px; --section-short: 64px; --header-h: 72px; --dur-draw: 800ms; }
+}
